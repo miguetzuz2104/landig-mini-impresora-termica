@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Meta Pixel Code -->
+  <script data-cfasync="false">
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2511564312627220');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2511564312627220&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PocketPrint™ — Imprime tus recuerdos desde el celular</title>
+  <meta name="description" content="Mini impresora térmica portátil Bluetooth. Imprime fotos, notas y momentos especiales directamente desde tu celular."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ════════════════════════════════════════════
+       DESIGN TOKENS
+    ════════════════════════════════════════════ */
+    :root {
+      --ink:       #0d0c0f;
+      --ink-soft:  #4a4552;
+      --ink-muted: #8e8a94;
+      --cream:     #faf8f5;
+      --warm:      #f3ede6;
+      --rose:      #f2a7b6;
+      --rose-deep: #e0637e;
+      --rose-dark: #c94a68;
+      --sky:       #a8c8e8;
+      --sky-deep:  #5a9cc5;
+      --gold:      #d4a843;
+      --gold-light:#f0cc78;
+      --white:     #ffffff;
+      --green:     #25d366;
+
+      --r-sm: 14px;
+      --r-md: 22px;
+      --r-lg: 32px;
+      --r-xl: 50px;
+
+      --sh-rose: 0 12px 48px rgba(201,74,104,0.22);
+      --sh-soft: 0 4px 24px rgba(13,12,15,0.08);
+      --sh-md:   0 8px 40px rgba(13,12,15,0.12);
+      --sh-lg:   0 20px 70px rgba(13,12,15,0.16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ════ TOPBAR ════ */
+    .topbar {
+      background: var(--ink);
+      color: rgba(255,255,255,0.9);
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(242,167,182,0.15) 50%, transparent 100%);
+      animation: shimmer-bar 3s ease infinite;
+    }
+    @keyframes shimmer-bar {
+      0%   { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .topbar-inner { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .topbar-dot { color: var(--rose); }
+
+    /* ════ NAV ════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(250,248,245,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 12px 32px;
+      box-shadow: 0 1px 0 rgba(13,12,15,0.06);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      transition: color 0.4s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-logo img { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
+    .nav.scrolled .nav-logo { color: var(--ink); }
+    .nav-cta {
+      background: var(--ink);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: var(--r-xl);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+    .nav-cta:hover { background: var(--rose-dark); transform: translateY(-1px); }
+
+    /* ════ HERO ════ */
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background: var(--ink);
+    }
+    .hero-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+    .hero-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(13,12,15,0.88) 0%,
+        rgba(201,74,104,0.20) 55%,
+        rgba(13,12,15,0.80) 100%
+      );
+    }
+    .hero-noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none; opacity: 0.5;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 120px 24px 80px;
+      max-width: 760px;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px);
+      color: rgba(255,255,255,0.92);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: var(--r-xl);
+      margin-bottom: 28px;
+      animation: fadeSlideDown 0.8s ease both;
+    }
+    .hero-pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--rose);
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.6rem, 7.5vw, 5.2rem);
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      animation: fadeSlideDown 0.9s ease 0.15s both;
+      text-shadow: 0 4px 40px rgba(0,0,0,0.3);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.4vw, 1.15rem);
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 540px;
+      margin-left: auto; margin-right: auto;
+      animation: fadeSlideDown 0.9s ease 0.3s both;
+      font-weight: 300;
+    }
+    .hero-price-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap;
+      margin-bottom: 36px;
+      animation: fadeSlideDown 0.9s ease 0.42s both;
+    }
+    .hero-old-price {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.36);
+      text-decoration: line-through;
+      font-weight: 300;
+    }
+    .hero-new-price {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.8rem;
+      color: var(--white);
+      letter-spacing: -1px;
+    }
+    .hero-badge-save {
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: var(--r-xl);
+      letter-spacing: 0.5px;
+      animation: bounce-save 2.5s ease infinite;
+    }
+    @keyframes bounce-save { 0%,100%{transform:scale(1) rotate(-1deg)} 50%{transform:scale(1.07) rotate(1deg)} }
+
+    .hero-cta-wrap { animation: fadeSlideDown 0.9s ease 0.55s both; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 18px 44px;
+      border-radius: var(--r-xl);
+      border: none; cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.3));
+      transform: translateX(-100%) skewX(-15deg);
+      transition: transform 0.5s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(200%) skewX(-15deg); }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 48px rgba(0,0,0,0.3); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose-dark), var(--rose-deep));
+      color: var(--white);
+      box-shadow: var(--sh-rose);
+    }
+    .btn-rose:hover { box-shadow: 0 20px 60px rgba(201,74,104,0.38); }
+
+    .hero-trust-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 20px; flex-wrap: wrap; margin-top: 28px;
+      animation: fadeSlideDown 0.9s ease 0.68s both;
+    }
+    .hero-trust-item {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.74rem;
+      color: rgba(255,255,255,0.58);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .hero-trust-item svg { width: 14px; height: 14px; fill: var(--rose); flex-shrink: 0; }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ════ GIF STRIP ════ */
+    .gif-section {
+      background: var(--white);
+      padding: 0;
+      display: flex; align-items: stretch;
+      overflow: hidden;
+    }
+    .gif-half {
+      flex: 1; min-height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px 40px;
+      flex-direction: column;
+    }
+    .gif-half.dark { background: var(--ink); }
+    .gif-half.light { background: var(--warm); }
+    .gif-img {
+      width: 100%; max-width: 280px;
+      border-radius: var(--r-lg);
+      box-shadow: var(--sh-lg);
+    }
+    .gif-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+    .gif-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .gif-half.dark .gif-title { color: var(--white); }
+    .gif-half.light .gif-title { color: var(--ink); }
+    .gif-desc {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 340px;
+    }
+    .gif-half.dark .gif-desc { color: rgba(255,255,255,0.65); }
+    .gif-half.light .gif-desc { color: var(--ink-soft); }
+
+    /* ════ TRUST STRIP ════ */
+    .trust-strip {
+      background: var(--ink);
+      padding: 20px 24px;
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 0;
+      overflow: hidden;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 24px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      color: rgba(255,255,255,0.72);
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .trust-item:last-child { border-right: none; }
+    .trust-item svg { width: 15px; height: 15px; fill: var(--rose); flex-shrink: 0; }
+
+    /* ════ SECTIONS BASE ════ */
+    section { padding: 96px 24px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .text-center { text-align: center; }
+
+    .label-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--rose-dark);
+      margin-bottom: 14px;
+    }
+    .label-tag::before {
+      content: '— ';
+      opacity: 0.5;
+    }
+    .section-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+    .section-heading em { font-style: italic; color: var(--rose-dark); }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 520px;
+      margin: 0 auto 56px;
+    }
+
+    /* ════ EMOTION SECTION ════ */
+    .emotion-section { background: var(--white); }
+    .emotion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+      max-width: 960px; margin: 0 auto 56px;
+    }
+    .emotion-card {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 1 / 1.15;
+      cursor: pointer;
+    }
+    .emotion-card:nth-child(1) { grid-column: 1 / 2; grid-row: 1 / 3; aspect-ratio: unset; }
+    .emotion-card:nth-child(4) { grid-column: 3 / 4; grid-row: 1 / 3; aspect-ratio: unset; }
+    .emotion-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+    .emotion-card:hover img { transform: scale(1.06); }
+    .emotion-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(13,12,15,0.75) 0%, transparent 55%);
+      display: flex; align-items: flex-end;
+      padding: 20px;
+    }
+    .emotion-card-text {
+      font-family: 'DM Serif Display', serif;
+      color: var(--white);
+      font-size: 0.95rem;
+      line-height: 1.2;
+    }
+    .emotion-card-text em { color: var(--rose); font-style: normal; display: block; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+
+    /* ════ FEATURES ════ */
+    .features-section { background: var(--cream); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 960px; margin: 0 auto 56px;
+    }
+    .feature-card {
+      background: var(--white);
+      border-radius: var(--r-md);
+      padding: 32px 28px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(13,12,15,0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose-dark), var(--rose), var(--sky-deep));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--sh-md); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(242,167,182,0.2), rgba(168,200,232,0.2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+    .feature-card p {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ════ HOW IT WORKS ════ */
+    .how-section { background: var(--ink); overflow: hidden; position: relative; }
+    .how-section::before {
+      content: 'PocketPrint';
+      position: absolute;
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(6rem, 18vw, 16rem);
+      color: rgba(255,255,255,0.03);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: -4px;
+    }
+    .how-section .section-heading { color: var(--white); }
+    .how-section .section-sub { color: rgba(255,255,255,0.55); }
+    .how-section .label-tag { color: var(--rose); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+      max-width: 900px; margin: 0 auto 56px;
+    }
+    .step-item {
+      padding: 40px 28px;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .step-item:hover { background: rgba(255,255,255,0.04); }
+    .step-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 4rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .step-img {
+      width: 100%; border-radius: var(--r-sm);
+      margin-bottom: 18px;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      opacity: 0.85;
+    }
+    .step-item h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .step-item p {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ════ COLOR SELECTOR ════ */
+    .color-section { background: var(--white); }
+    .color-showcase {
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center;
+      gap: 48px;
+      max-width: 860px; margin: 0 auto 56px;
+    }
+    .color-display {
+      flex: 1 1 340px; max-width: 420px;
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--sh-lg);
+    }
+    .color-display img {
+      width: 100%; display: block;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      transition: opacity 0.5s ease;
+    }
+    .color-options { flex: 0 0 auto; text-align: center; }
+    .color-options-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .color-options-sub {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .color-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .color-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 22px;
+      border-radius: var(--r-xl);
+      border: 2px solid transparent;
+      font-size: 0.82rem; font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      background: var(--warm);
+      color: var(--ink);
+    }
+    .color-btn .swatch {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.5);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .color-btn.active, .color-btn:hover {
+      border-color: var(--ink);
+      background: var(--white);
+      box-shadow: var(--sh-soft);
+    }
+    .swatch-rosa { background: linear-gradient(135deg, #f5a0b5, #e8758f); }
+    .swatch-azul { background: linear-gradient(135deg, #a8c8e8, #6aadd5); }
+
+    /* ════ VIRAL SECTION ════ */
+    .viral-section {
+      background: linear-gradient(135deg, #0d0c0f 0%, #1a0f18 100%);
+      position: relative; overflow: hidden;
+    }
+    .viral-section::after {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,167,182,0.12) 0%, transparent 70%);
+      top: -200px; right: -200px;
+      pointer-events: none;
+    }
+    .viral-section .section-heading { color: var(--white); }
+    .viral-section .label-tag { color: var(--rose); }
+    .viral-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 900px; margin: 0 auto 56px;
+    }
+    .viral-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r-md);
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+    .viral-card:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+      border-color: rgba(242,167,182,0.3);
+    }
+    .viral-emoji { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .viral-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .viral-card p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ════ OFFER ════ */
+    .offer-section {
+      background: var(--white);
+      padding-top: 0;
+    }
+    .offer-inner {
+      background: linear-gradient(135deg, var(--ink) 0%, #1a0f18 100%);
+      border-radius: var(--r-lg);
+      padding: 72px 48px;
+      text-align: center;
+      position: relative; overflow: hidden;
+      max-width: 900px; margin: 0 auto;
+    }
+    .offer-inner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(242,167,182,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .offer-inner .label-tag { color: var(--rose); }
+    .offer-inner .section-heading { color: var(--white); margin-bottom: 8px; }
+    .offer-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .countdown {
+      display: flex; justify-content: center; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .count-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--r-sm);
+      padding: 18px 22px; min-width: 78px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .count-num {
+      display: block;
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.6rem;
+      color: var(--white);
+      line-height: 1;
+      text-shadow: 0 0 30px rgba(242,167,182,0.4);
+    }
+    .count-label {
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      display: block;
+    }
+    .offer-price-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .offer-old { font-size: 1.1rem; color: rgba(255,255,255,0.3); text-decoration: line-through; }
+    .offer-new {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem; color: var(--white);
+      letter-spacing: -1px;
+    }
+    .offer-save {
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.76rem; font-weight: 800;
+      padding: 6px 16px; border-radius: var(--r-xl);
+    }
+    .stock-wrap { max-width: 360px; margin: 0 auto 36px; }
+    .stock-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 30px; height: 6px;
+      overflow: hidden; margin-bottom: 8px;
+    }
+    .stock-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      border-radius: 30px;
+      transition: width 2.5s cubic-bezier(0.25,1,0.5,1);
+    }
+    .stock-label {
+      font-size: 0.76rem;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+    .offer-includes {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-bottom: 40px;
+    }
+    .offer-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--r-xl);
+      font-size: 0.78rem; color: rgba(255,255,255,0.8);
+      padding: 7px 16px;
+    }
+
+    /* ════ TESTIMONIALS ════ */
+    .testimonials { background: var(--cream); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 960px; margin: 0 auto 56px;
+    }
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--r-md);
+      padding: 28px;
+      border: 1px solid rgba(13,12,15,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .testi-card::after {
+      content: '\201C';
+      position: absolute; top: 8px; right: 16px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 5rem; color: rgba(201,74,104,0.08);
+      line-height: 1; pointer-events: none;
+    }
+    .testi-card:hover { transform: translateY(-5px); box-shadow: var(--sh-md); }
+    .testi-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
+    .testi-verified {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.67rem; color: #2e7d32; font-weight: 700;
+      background: #e8f5e9; padding: 3px 10px;
+      border-radius: 20px; margin-bottom: 14px;
+    }
+    .testi-text {
+      font-size: 0.9rem; color: var(--ink-soft);
+      line-height: 1.75; font-style: italic;
+      margin-bottom: 18px; font-weight: 300;
+      position: relative; z-index: 1;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem; color: var(--white);
+      flex-shrink: 0; box-shadow: 0 4px 12px rgba(201,74,104,0.3);
+    }
+    .testi-name { font-weight: 700; font-size: 0.87rem; }
+    .testi-city { font-size: 0.74rem; color: var(--ink-muted); margin-top: 2px; }
+
+    /* ════ FAQ ════ */
+    .faq-section { background: var(--white); }
+    .faq-list { max-width: 680px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid rgba(13,12,15,0.08); }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer;
+      text-align: left; padding: 22px 0;
+      font-size: 0.97rem; font-weight: 600;
+      color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; font-family: 'DM Sans', sans-serif;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--rose-dark); }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--warm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.85rem;
+      color: var(--rose-dark);
+      transition: all 0.3s;
+    }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8;
+      font-weight: 300;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+    .faq-item.open .faq-icon { background: var(--rose-dark); color: var(--white); transform: rotate(45deg); }
+
+    /* ════ FINAL CTA ════ */
+    .final-cta {
+      background: var(--cream);
+      text-align: center;
+      padding: 96px 24px;
+    }
+    .final-cta-inner {
+      max-width: 640px; margin: 0 auto;
+    }
+    .final-cta-emoji { font-size: 3rem; margin-bottom: 20px; display: block; }
+    .final-cta .section-heading { margin-bottom: 16px; }
+    .final-cta-sub {
+      font-size: 1rem; color: var(--ink-soft);
+      font-weight: 300; line-height: 1.75;
+      margin-bottom: 40px;
+    }
+    .final-guarantee {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; font-size: 0.78rem; color: var(--ink-muted);
+      margin-top: 18px; font-weight: 500;
+    }
+
+    /* ════ STICKY CTA (mobile) ════ */
+    .sticky-cta {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 800;
+      background: var(--white);
+      border-top: 1px solid rgba(13,12,15,0.08);
+      padding: 12px 20px 20px;
+      display: none;
+      box-shadow: 0 -8px 32px rgba(13,12,15,0.12);
+      align-items: center; gap: 12px;
+    }
+    .sticky-cta.visible { display: flex; }
+    .sticky-price {
+      flex: 1;
+    }
+    .sticky-price-old { font-size: 0.72rem; color: var(--ink-muted); text-decoration: line-through; }
+    .sticky-price-new { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--ink); }
+    .sticky-cta .btn-rose { padding: 14px 28px; font-size: 0.82rem; flex: 2; text-align: center; justify-content: center; }
+
+    /* ════ WA FLOAT ════ */
+    .wa-float {
+      position: fixed; bottom: 100px; right: 20px; z-index: 799;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--green);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      animation: wa-ring 3s ease infinite;
+      transition: transform 0.25s;
+    }
+    .wa-float:hover { animation: none; transform: scale(1.12); }
+    .wa-float svg { width: 30px; height: 30px; fill: var(--white); }
+    @keyframes wa-ring {
+      0%   { box-shadow: 0 6px 24px rgba(37,211,102,0.5), 0 0 0 0 rgba(37,211,102,0.4); }
+      70%  { box-shadow: 0 6px 24px rgba(37,211,102,0.5), 0 0 0 14px rgba(37,211,102,0); }
+      100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5), 0 0 0 0 rgba(37,211,102,0); }
+    }
+
+    /* ════ MODAL ════ */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(13,12,15,0.85);
+      z-index: 9000;
+      align-items: center; justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .modal-overlay.active { display: flex; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--r-lg);
+      width: 100%; max-width: 500px;
+      max-height: 92vh; overflow-y: auto;
+      box-shadow: var(--sh-lg);
+      animation: slideModal 0.3s cubic-bezier(0.2,0.8,0.3,1);
+      overscroll-behavior: contain;
+    }
+    @keyframes slideModal { from{transform:translateY(40px) scale(0.97);opacity:0} to{transform:none;opacity:1} }
+    .modal-header {
+      background: linear-gradient(135deg, var(--ink) 0%, #1a0f18 100%);
+      padding: 28px 28px 22px;
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+      position: relative;
+    }
+    .modal-header h2 {
+      font-family: 'DM Serif Display', serif;
+      color: var(--white); font-size: 1.4rem;
+      margin-bottom: 4px;
+    }
+    .modal-header p { color: rgba(255,255,255,0.65); font-size: 0.84rem; }
+    .modal-close {
+      position: absolute; top: 16px; right: 18px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); width: 34px; height: 34px;
+      border-radius: 50%; font-size: 0.9rem;
+      cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+    .modal-body { padding: 24px; }
+    .modal-total {
+      background: var(--warm);
+      border-radius: var(--r-sm);
+      padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+      border: 1px solid rgba(13,12,15,0.06);
+    }
+    .modal-total-label { font-size: 0.82rem; color: var(--ink-soft); font-weight: 600; }
+    .modal-total-price { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--rose-dark); }
+
+    /* Form */
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block; font-size: 0.73rem; font-weight: 700;
+      color: var(--ink-soft); margin-bottom: 5px;
+      letter-spacing: 0.3px; text-transform: uppercase;
+    }
+    .req { color: var(--rose-dark); }
+    .opt { color: var(--ink-muted); font-size: 0.68rem; font-weight: 400; text-transform: none; }
+    .input-icon-wrap { position: relative; display: flex; align-items: center; }
+    .inp-icon {
+      position: absolute; left: 13px;
+      width: 16px; height: 16px;
+      fill: var(--ink-muted); pointer-events: none; z-index: 1;
+    }
+    .input-icon-wrap input, .input-icon-wrap select {
+      padding-left: 40px !important;
+    }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid rgba(13,12,15,0.12);
+      border-radius: var(--r-sm);
+      font-size: 16px; font-family: 'DM Sans', sans-serif;
+      color: var(--ink); background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none; -webkit-appearance: none; appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--rose-dark);
+      box-shadow: 0 0 0 3px rgba(201,74,104,0.12);
+    }
+    .form-group input.error, .form-group select.error {
+      border-color: #e05252; background: #fff8f8;
+    }
+    .error-msg { font-size: 0.73rem; color: #e05252; margin-top: 3px; display: none; }
+    .error-msg.visible { display: block; }
+
+    /* Autocomplete */
+    .ac-wrap { position: relative; }
+    .ac-dropdown {
+      display: none; position: absolute;
+      top: calc(100% + 4px); left: 0; right: 0;
+      background: var(--white);
+      border: 1.5px solid rgba(201,74,104,0.2);
+      border-radius: var(--r-sm);
+      max-height: 200px; overflow-y: auto;
+      z-index: 99999;
+      box-shadow: var(--sh-md);
+      list-style: none; padding: 4px 0;
+    }
+    .ac-dropdown li {
+      padding: 10px 14px; font-size: 0.9rem;
+      color: var(--ink); cursor: pointer;
+      border-bottom: 1px solid rgba(13,12,15,0.04);
+      transition: background 0.15s;
+    }
+    .ac-dropdown li:last-child { border-bottom: none; }
+    .ac-dropdown li:hover, .ac-dropdown li:active {
+      background: var(--warm); color: var(--rose-dark); font-weight: 600;
+    }
+
+    /* Submit */
+    .btn-submit {
+      width: 100%; padding: 15px;
+      background: linear-gradient(135deg, var(--rose-dark), var(--rose-deep));
+      color: var(--white); border: none;
+      border-radius: var(--r-sm);
+      font-size: 0.92rem; font-weight: 700;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer; margin-top: 8px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      box-shadow: var(--sh-rose);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(201,74,104,0.4); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+    .spinner {
+      display: none; width: 17px; height: 17px;
+      border: 2.5px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white); border-radius: 50%;
+      animation: spin 0.7s linear infinite; flex-shrink: 0;
+    }
+    .btn-submit.loading .spinner { display: inline-block; }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    .form-footer-note {
+      font-size: 0.74rem; color: var(--ink-muted);
+      text-align: center; margin-top: 10px; line-height: 1.5;
+    }
+
+    /* Success */
+    .modal-success { display: none; text-align: center; padding: 48px 24px; }
+    .modal-success.visible { display: block; }
+    .success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .modal-success h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem; color: var(--rose-dark); margin-bottom: 12px;
+    }
+    .modal-success p { color: var(--ink-soft); font-size: 0.93rem; line-height: 1.75; font-weight: 300; }
+
+    /* Mobile modal fix */
+    @media (max-width: 600px) {
+      .modal-body { padding: 14px; }
+      .modal-header { padding: 16px; }
+      .form-group { margin-bottom: 8px; }
+      .form-group label { font-size: 0.68rem; margin-bottom: 3px; }
+      .form-group input, .form-group select { padding: 9px 12px; }
+      .input-icon-wrap input, .input-icon-wrap select { padding-left: 38px !important; }
+      .modal-box { border-radius: 20px; }
+      .modal-header h2 { font-size: 1.1rem; }
+    }
+
+    /* ════ FOOTER ════ */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 36px 24px;
+      font-size: 0.8rem;
+      font-weight: 300;
+    }
+    footer a { color: var(--rose); text-decoration: none; transition: color 0.2s; }
+    footer a:hover { color: var(--white); }
+
+    /* ════ SCROLL ANIMATIONS ════ */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left { opacity: 0; transform: translateX(-36px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(36px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal-right.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ════ RESPONSIVE ════ */
+    @media (max-width: 768px) {
+      section { padding: 72px 20px; }
+      .gif-section { flex-direction: column; }
+      .gif-half { padding: 48px 28px; min-height: auto; }
+      .emotion-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .emotion-card:nth-child(1),
+      .emotion-card:nth-child(4) { grid-column: auto; grid-row: auto; aspect-ratio: 1 / 1.15; }
+      .offer-inner { padding: 52px 28px; }
+      .nav { padding: 14px 20px; }
+      .nav.scrolled { padding: 10px 20px; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item { padding: 6px 14px; font-size: 0.7rem; }
+    }
+    @media (max-width: 520px) {
+      .sticky-cta.visible { display: flex; }
+      .wa-float { bottom: 90px; right: 16px; }
+      .emotion-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
+      .count-num { font-size: 2rem; }
+      .count-box { padding: 14px 16px; min-width: 66px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>🚚 Envío GRATIS a toda Colombia</span>
+    <span class="topbar-dot">·</span>
+    <span>💳 Pago Contra Entrega</span>
+    <span class="topbar-dot">·</span>
+    <span>📦 Rollos EXTRA de regalo</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">
+    <img src="img/imagen del producto donde lo puedes usar como logo se le ve la cara sonriente.jpeg" alt="PocketPrint logo" onerror="this.style.display='none'"/>
+    PocketPrint™
+  </a>
+  <button class="nav-cta open-modal">Pedir ahora →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video class="hero-video" autoplay muted loop playsinline
+    poster="img/imagen del producto donde se ve mayormente el rosa.jpeg">
+    <source src="img/video viral informativo.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-gradient"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-content">
+    <div class="hero-pill">
+      <div class="hero-pill-dot"></div>
+      Nueva colección · Solo por hoy
+    </div>
+    <h1>Convierte tus recuerdos<br>en algo <em>físico</em> ✨</h1>
+    <p class="hero-sub">Imprime fotos, notas y momentos especiales directamente desde tu celular en segundos. Sin tinta. Sin cables. Solo magia.</p>
+    <div class="hero-price-row">
+      <span class="hero-old-price">$150.000</span>
+      <span class="hero-new-price">$89.900</span>
+      <span class="hero-badge-save">Ahorras $60.100</span>
+    </div>
+    <div class="hero-cta-wrap">
+      <button class="btn-primary btn-rose open-modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-1 14H5V8.58l7 4.38 7-4.38V18zm-7-7.42L5 6h14l-7 4.58z"/></svg>
+        Pedir ahora — $89.900
+      </button>
+    </div>
+    <div class="hero-trust-row">
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.7 1.3 3 3 3s3-1.3 3-3h6c0 1.7 1.3 3 3 3s3-1.3 3-3h2v-5l-3-4zM6 18.5c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.8 0-1.5-.7-1.5-1.5s.7-1.5 1.5-1.5 1.5.7 1.5 1.5-.7 1.5-1.5 1.5z"/></svg>
+        Envío gratis
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>
+        Pago al recibir
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        iPhone & Android
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        +200 clientes felices
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    Sin tinta
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+    iPhone & Android
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.7 1.3 3 3 3s3-1.3 3-3h6c0 1.7 1.3 3 3 3s3-1.3 3-3h2v-5l-3-4z"/></svg>
+    Envío gratis
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+    Entrega 3-7 días
+  </div>
+  <div class="trust-item">
+    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+    Pago contra entrega
+  </div>
+</div>
+
+<!-- GIF DEMO SECTION -->
+<div class="gif-section" id="gifSection">
+  <div class="gif-half dark reveal-left">
+    <img
+      src="img/gif funcionamiento impresora.webp"
+      alt="PocketPrint en acción"
+      class="gif-img"
+      loading="lazy"
+    />
+  </div>
+  <div class="gif-half light reveal-right">
+    <div>
+      <p class="gif-label">Así funciona</p>
+      <h2 class="gif-title">De tu galería<br>a tus manos<br><em style="font-style:italic;color:var(--rose-dark)">en segundos</em></h2>
+      <p class="gif-desc">Conecta vía Bluetooth, abre la app iPrint, elige tu foto y listo. Impresión clara, sin tinta, sin complicaciones. Tus recuerdos listos en segundos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- EMOTIONAL GALLERY -->
+<section class="emotion-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label-tag">Más que una impresora</span>
+      <h2 class="section-heading">Tus fotos ya no vivirán<br><em>olvidadas en la galería</em></h2>
+      <p class="section-sub">Cada foto tuya merece existir en el mundo real. Pégala, regálala, guárdala. Hazla tuya para siempre.</p>
+    </div>
+    <div class="emotion-grid">
+      <div class="emotion-card reveal reveal-delay-1">
+        <img src="img/imagen del producto donde muestra los resultados.png" alt="Resultados impresora" loading="lazy"/>
+        <div class="emotion-card-overlay">
+          <div class="emotion-card-text">
+            <em>Journaling</em>
+            Decora tu diario con tus momentos
+          </div>
+        </div>
+      </div>
+      <div class="emotion-card reveal reveal-delay-2">
+        <img src="img/imagen del producto donde muestra resultado 2.jpg" alt="Resultados impresión" loading="lazy"/>
+        <div class="emotion-card-overlay">
+          <div class="emotion-card-text">
+            <em>Recuerdos</em>
+            Fotos reales en tus manos
+          </div>
+        </div>
+      </div>
+      <div class="emotion-card reveal reveal-delay-3">
+        <img src="img/imagen del producto donde muestra como utilizarlo.jpg" alt="Cómo usar la impresora" loading="lazy"/>
+        <div class="emotion-card-overlay">
+          <div class="emotion-card-text">
+            <em>Fácil</em>
+            Conecta y listo ✨
+          </div>
+        </div>
+      </div>
+      <div class="emotion-card reveal reveal-delay-4">
+        <img src="img/imagen del producto donde se ve mayormente el rosa.jpeg" alt="Impresora rosa" loading="lazy"/>
+        <div class="emotion-card-overlay">
+          <div class="emotion-card-text">
+            <em>Aesthetic</em>
+            Diseño que enamora
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:48px">
+      <button class="btn-primary btn-dark open-modal">Quiero la mía — $89.900</button>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label-tag">Por qué es especial</span>
+      <h2 class="section-heading">Todo lo que <em>necesitas</em></h2>
+      <p class="section-sub">Diseñada para que cualquier persona pueda imprimir recuerdos hermosos sin complicaciones.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">✨</div>
+        <h3>Impresión sin tinta</h3>
+        <p>Ahorra dinero y olvídate de los cartuchos. La tecnología térmica hace todo el trabajo.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">📱</div>
+        <h3>iPhone & Android</h3>
+        <p>Conéctala en segundos desde tu celular. Compatible con la app iPrint, disponible gratis.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">👜</div>
+        <h3>Súper portátil</h3>
+        <p>Cabe en tu bolso, tu escritorio, tu mochila. Llévala contigo a donde quieras.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-4">
+        <div class="feature-icon">🔋</div>
+        <h3>Batería recargable</h3>
+        <p>Úsala sin cables. Carga una vez y úsala donde quieras, cuando quieras.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-5">
+        <div class="feature-icon">🖼</div>
+        <h3>Impresiones claras</h3>
+        <p>Resolución 200 DPI. Fotos, stickers, QR, notas y listas con nitidez hermosa.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎁</div>
+        <h3>Perfecta para regalar</h3>
+        <p>El regalo más aesthetic del año. Única, especial y diferente a todo lo demás.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label-tag">Así de fácil</span>
+      <h2 class="section-heading" style="color:var(--white)">3 pasos y <em style="color:var(--rose)">listo</em></h2>
+      <p class="section-sub" style="color:rgba(255,255,255,0.5)">No necesitas saber de tecnología. Si tienes celular, puedes usarla.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item reveal reveal-delay-1">
+        <span class="step-num">01</span>
+        <img src="img/imagen del producto donde muestra como utilizarlo.jpg" alt="Conectar Bluetooth" class="step-img" loading="lazy"/>
+        <h3>Conecta vía Bluetooth</h3>
+        <p>Abre la app iPrint en tu celular y vincula la impresora. Tarda menos de 30 segundos.</p>
+      </div>
+      <div class="step-item reveal reveal-delay-2">
+        <span class="step-num">02</span>
+        <img src="img/imagen del producto donde muestra los resultados.png" alt="Elige tu foto" class="step-img" loading="lazy"/>
+        <h3>Elige tu foto o nota</h3>
+        <p>Selecciona desde tu galería, crea stickers o escribe notas y listas. Tú decides.</p>
+      </div>
+      <div class="step-item reveal reveal-delay-3">
+        <span class="step-num">03</span>
+        <img src="img/imagen del producto donde muestra resultado 2.jpg" alt="Imprime y listo" class="step-img" loading="lazy"/>
+        <h3>Imprime y disfruta</h3>
+        <p>Tu recuerdo sale impreso en segundos. Pégalo, regálalo o guárdalo para siempre.</p>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:0">
+      <button class="btn-primary open-modal" style="background:var(--white);color:var(--ink)">Quiero la mía ahora ✨</button>
+    </div>
+  </div>
+</section>
+
+<!-- COLOR SELECTOR -->
+<section class="color-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label-tag">Elige tu color</span>
+      <h2 class="section-heading">Rosa o <em>azul</em>,<br>ambas son perfectas</h2>
+    </div>
+    <div class="color-showcase">
+      <div class="color-display reveal-left">
+        <img src="img/imagen del producto donde se ven los dos colores.jpeg"
+             alt="Colores disponibles"
+             id="colorImg"
+             loading="lazy"/>
+      </div>
+      <div class="color-options reveal-right">
+        <h3 class="color-options-title">¿Cuál es la tuya?</h3>
+        <p class="color-options-sub">Disponible en Rosa y Azul.<br>Elige la que más combine contigo.</p>
+        <div class="color-btns">
+          <button class="color-btn active" data-img="img/imagen del producto donde se ve mayormente el rosa.jpeg" id="colorRosa">
+            <span class="swatch swatch-rosa"></span>
+            Rosa
+          </button>
+          <button class="color-btn" data-img="img/imagen del producto donde se ven los dos colores.jpeg" id="colorAzul">
+            <span class="swatch swatch-azul"></span>
+            Azul
+          </button>
+        </div>
+        <div style="margin-top:28px;">
+          <button class="btn-primary btn-rose open-modal">Pedir la mía — $89.900</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRAL / TIKTOK SECTION -->
+<section class="viral-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label-tag">Viral en TikTok</span>
+      <h2 class="section-heading" style="color:var(--white)">¿Para qué la <em style="color:var(--rose)">usan</em> ellas?</h2>
+    </div>
+    <div class="viral-grid">
+      <div class="viral-card reveal reveal-delay-1">
+        <span class="viral-emoji">📓</span>
+        <h3>Journaling aesthetic</h3>
+        <p>Imprime fotos pequeñas y decora tu bullet journal o diario personal con recuerdos reales.</p>
+      </div>
+      <div class="viral-card reveal reveal-delay-2">
+        <span class="viral-emoji">💌</span>
+        <h3>Regalos especiales</h3>
+        <p>Imprime mensajes, fotos juntas o notas escritas a mano digital. El regalo más emotivo del año.</p>
+      </div>
+      <div class="viral-card reveal reveal-delay-3">
+        <span class="viral-emoji">🖼</span>
+        <h3>Fotos físicas al instante</h3>
+        <p>Tus fotos favoritas con tus amigos, tu pareja o tu familia — impresas y en tus manos.</p>
+      </div>
+      <div class="viral-card reveal reveal-delay-4">
+        <span class="viral-emoji">🏷</span>
+        <h3>Stickers & etiquetas</h3>
+        <p>Crea stickers únicos para decorar tu cuarto, tus cuadernos o tus cosas personales.</p>
+      </div>
+      <div class="viral-card reveal reveal-delay-5">
+        <span class="viral-emoji">📋</span>
+        <h3>Notas & listas</h3>
+        <p>Imprime listas de tareas, recetas, recordatorios y pégalos donde los necesitas.</p>
+      </div>
+      <div class="viral-card reveal">
+        <span class="viral-emoji">🎄</span>
+        <h3>Momentos únicos</h3>
+        <p>Navidad, cumpleaños, viajes, conciertos. Cada momento merece una foto real impresa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER / URGENCY -->
+<section class="offer-section">
+  <div class="container">
+    <div class="offer-inner reveal">
+      <span class="label-tag">⚠️ Oferta por tiempo limitado</span>
+      <h2 class="section-heading">No dejes que tus recuerdos<br>se pierdan en <em>la galería</em></h2>
+      <p class="offer-sub">Este precio especial vence pronto. Aprovecha ahora y recibe rollos EXTRA de regalo con tu pedido.</p>
+
+      <div class="countdown">
+        <div class="count-box"><span class="count-num" id="cdH">00</span><span class="count-label">Horas</span></div>
+        <div class="count-box"><span class="count-num" id="cdM">00</span><span class="count-label">Minutos</span></div>
+        <div class="count-box"><span class="count-num" id="cdS">00</span><span class="count-label">Segundos</span></div>
+      </div>
+
+      <div class="offer-price-row">
+        <span class="offer-old">$150.000</span>
+        <span class="offer-new">$89.900</span>
+        <span class="offer-save">🔥 Ahorras $60.100</span>
+      </div>
+
+      <div class="stock-wrap">
+        <div class="stock-track"><div class="stock-fill" id="stockFill"></div></div>
+        <p class="stock-label">⚡ 68% del stock vendido — quedan pocas unidades</p>
+      </div>
+
+      <div class="offer-includes">
+        <div class="offer-chip">📦 Mini impresora PocketPrint™</div>
+        <div class="offer-chip">🎁 Rollos EXTRA de regalo</div>
+        <div class="offer-chip">🔌 Cable USB incluido</div>
+        <div class="offer-chip">🚚 Envío gratis</div>
+        <div class="offer-chip">💳 Pago al recibir</div>
+      </div>
+
+      <button class="btn-primary open-modal" style="background:var(--white);color:var(--ink);font-size:0.95rem;padding:18px 48px;">
+        🛍️ Aprovecha la oferta ahora
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label-tag">Lo que dicen</span>
+      <h2 class="section-heading">Estoy <em>obsesionada</em> 😭✨</h2>
+      <p class="section-sub">Personas reales que ya tienen su PocketPrint™ y no pueden vivir sin ella.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-verified">✔ Compra verificada</div>
+        <p class="testi-text">"Literalmente la amo. Imprimo fotos con mi novio y las pego en mi diario. Es demasiado cute y llegó rapidísimo 😭✨"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">V</div>
+          <div><div class="testi-name">Valentina R.</div><div class="testi-city">Medellín, Antioquia</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-verified">✔ Compra verificada</div>
+        <p class="testi-text">"La mejor compra que hice este año sin duda. Mis fotos ya no están olvidadas en el celular. Ahora las tengo físicas 🥹"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <div><div class="testi-name">Camila P.</div><div class="testi-city">Bogotá, Cundinamarca</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-3">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-verified">✔ Compra verificada</div>
+        <p class="testi-text">"Llegó en 4 días y quedé sorprendida. La conexión Bluetooth funciona perfecto con mi iPhone. Las fotos salen divinas ❤️"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div><div class="testi-name">Daniela M.</div><div class="testi-city">Cali, Valle del Cauca</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-4">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-verified">✔ Compra verificada</div>
+        <p class="testi-text">"Pedí la rosa y es demasiado aesthetic ✨ La uso para journaling y para hacer stickers. No la cambio por nada."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div><div class="testi-name">Sara G.</div><div class="testi-city">Barranquilla, Atlántico</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-5">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-verified">✔ Compra verificada</div>
+        <p class="testi-text">"Le compré una a mi mejor amiga de regalo y quedó llorando de la emoción 😭 Ya pedí la mía también. Demasiado bonita."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div><div class="testi-name">Laura T.</div><div class="testi-city">Pereira, Risaralda</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-verified">✔ Compra verificada</div>
+        <p class="testi-text">"Compré la azul y no me arrepiento para nada. El tamaño es perfecto, cabe en cualquier bolso. Absolutamente recomendada 💙"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Andrea F.</div><div class="testi-city">Bucaramanga, Santander</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center" style="margin-top:8px">
+      <button class="btn-primary btn-rose open-modal">🛍️ Quiero la mía ahora</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="label-tag">Dudas</span>
+      <h2 class="section-heading">Preguntas <em>frecuentes</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">¿Necesita tinta? <span class="faq-icon">+</span></button>
+        <div class="faq-a">No. La PocketPrint™ usa tecnología de impresión térmica, que no requiere cartuchos ni tinta. Solo papel térmico (incluido y disponible para reponer).</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Funciona con iPhone y Android? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Sí, es compatible con ambos sistemas. Solo descarga la app gratuita iPrint, conecta vía Bluetooth y listo. También tiene conexión USB.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cuánto tarda el envío? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Entre 3 y 7 días hábiles a toda Colombia. Ciudades principales como Bogotá, Medellín, Cali y Barranquilla suelen recibir en 2-3 días.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Incluye rollos de papel? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Sí. Viene con un rollo de papel térmico incluido y además recibes rollos EXTRA de regalo por la oferta especial.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo se carga la batería? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Se carga mediante cable USB (incluido). La batería de 1000 mAh dura bastante. Puedes usarla sin enchufar.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Cómo funciona el pago contra entrega? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Pagas cuando recibes el paquete en la puerta de tu casa. No necesitas tarjeta ni transferencia. El mensajero cobra en efectivo al momento de la entrega.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Qué puedo imprimir? <span class="faq-icon">+</span></button>
+        <div class="faq-a">Fotos, notas, stickers, listas, códigos QR, etiquetas, diseños para journaling y mucho más. Desde la app iPrint tienes muchas opciones de edición y plantillas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-inner reveal">
+    <span class="final-cta-emoji">📸</span>
+    <h2 class="section-heading">Necesitas esto <em>ahora</em></h2>
+    <p class="final-cta-sub">Tus fotos llevan demasiado tiempo encerradas en tu celular. Ya es hora de que existan en el mundo real. Imprímelas, pégarlas, regálalas. Hazlas <em>tuyas para siempre.</em></p>
+    <div>
+      <button class="btn-primary btn-rose open-modal" style="font-size:0.92rem;padding:20px 52px;">
+        🛍️ Pedir ahora — $89.900
+      </button>
+    </div>
+    <div class="final-guarantee">
+      🔒 Pago al recibir · Envío gratis · Sin riesgo
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'DM Serif Display',serif;font-size:1.1rem;color:rgba(255,255,255,0.6);margin-bottom:12px;">PocketPrint™</p>
+  <p>© 2025 PocketPrint · Todos los derechos reservados</p>
+  <p style="margin-top:8px;">¿Tienes dudas? <a href="https://wa.me/573241498655">WhatsApp 3241498655</a></p>
+</footer>
+
+<!-- STICKY CTA MÓVIL -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-price">
+    <div class="sticky-price-old">$150.000</div>
+    <div class="sticky-price-new">$89.900</div>
+  </div>
+  <button class="btn-primary btn-rose open-modal">Pedir ahora →</button>
+</div>
+
+<!-- WA FLOAT -->
+<a class="wa-float"
+   href="https://wa.me/573241498655?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20mini%20impresora%20t%C3%A9rmica%20PocketPrint"
+   target="_blank" rel="noopener" title="WhatsApp" id="waBtn">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <h2 id="modalTitle">🛍️ Completa tu pedido</h2>
+      <p>Rellena los datos y te llega contra entrega 🚚</p>
+    </div>
+
+    <div id="formSection">
+      <div class="modal-body">
+        <div class="modal-total">
+          <span class="modal-total-label">Total a pagar al recibir:</span>
+          <span class="modal-total-price">$89.900</span>
+        </div>
+
+        <!-- FORM — acción y correo ORIGINALES conservados -->
+        <form
+          id="orderForm"
+          action="https://formsubmit.co/pedidosdropshipping38@gmail.com"
+          method="POST"
+        >
+          <input type="hidden" name="_subject" value="🛍️ Nuevo pedido — PocketPrint Mini Impresora Térmica"/>
+          <input type="hidden" name="_captcha" value="false"/>
+          <input type="hidden" name="_template" value="table"/>
+          <input type="hidden" name="producto" value="Mini Impresora Térmica Portátil Bluetooth — PocketPrint"/>
+          <input type="hidden" name="total" value="$89.900"/>
+
+          <!-- Nombres -->
+          <div class="form-group">
+            <label for="fname">Nombres <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              <input type="text" id="fname" name="nombres" placeholder="Tus nombres completos" autocomplete="given-name" required/>
+            </div>
+            <div class="error-msg" id="fnameErr">Por favor ingresa tu nombre.</div>
+          </div>
+
+          <!-- Apellidos -->
+          <div class="form-group">
+            <label for="lname">Apellidos <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+              <input type="text" id="lname" name="apellidos" placeholder="Tus apellidos completos" autocomplete="family-name" required/>
+            </div>
+            <div class="error-msg" id="lnameErr">Por favor ingresa tu apellido.</div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="form-group">
+            <label for="phone">WhatsApp (+57) <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <input type="tel" id="phone" name="whatsapp" placeholder="Número de 10 dígitos" maxlength="10" autocomplete="tel" required/>
+            </div>
+            <div class="error-msg" id="phoneErr">Ingresa un número válido de 10 dígitos.</div>
+          </div>
+
+          <!-- Color -->
+          <div class="form-group">
+            <label for="colorSelect">Color <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              <select id="colorSelect" name="color" required>
+                <option value="">Seleccionar color</option>
+                <option value="Rosa">🌸 Rosa</option>
+                <option value="Azul">💙 Azul</option>
+              </select>
+            </div>
+            <div class="error-msg" id="colorErr">Por favor selecciona un color.</div>
+          </div>
+
+          <!-- Departamento -->
+          <div class="form-group">
+            <label for="deptInput">Departamento <span class="req">*</span></label>
+            <div class="input-icon-wrap ac-wrap" id="deptWrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <input type="text" id="deptInput" name="departamento" placeholder="Busca tu departamento..." autocomplete="off" required/>
+              <ul class="ac-dropdown" id="deptList"></ul>
+            </div>
+            <div class="error-msg" id="deptErr">Por favor selecciona tu departamento.</div>
+          </div>
+
+          <!-- Ciudad -->
+          <div class="form-group">
+            <label for="cityInput">Ciudad o municipio <span class="req">*</span></label>
+            <div class="input-icon-wrap ac-wrap" id="cityWrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <input type="text" id="cityInput" name="ciudad" placeholder="Primero selecciona un departamento" autocomplete="off" required/>
+              <ul class="ac-dropdown" id="cityList"></ul>
+            </div>
+            <div class="error-msg" id="cityErr">Por favor selecciona tu ciudad.</div>
+          </div>
+
+          <!-- Dirección -->
+          <div class="form-group">
+            <label for="address">Dirección completa <span class="req">*</span></label>
+            <div class="input-icon-wrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <input type="text" id="address" name="direccion" placeholder="Ej: Cra 18 #1-25 Apto 301" required/>
+            </div>
+            <div class="error-msg" id="addressErr">Por favor ingresa tu dirección.</div>
+          </div>
+
+          <!-- Barrio -->
+          <div class="form-group">
+            <label for="barrio">Barrio / info adicional <span class="opt">(opcional)</span></label>
+            <div class="input-icon-wrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <input type="text" id="barrio" name="barrio" placeholder="Barrio, torre, conjunto, referencia..."/>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Correo electrónico <span class="opt">(opcional)</span></label>
+            <div class="input-icon-wrap">
+              <svg class="inp-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              <input type="email" id="email" name="correo" placeholder="tu@correo.com" autocomplete="email"/>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="spinner"></span>
+            <span id="submitText">✅ FINALIZAR PEDIDO — $89.900</span>
+          </button>
+          <p class="form-footer-note">🔒 Datos seguros · Pago al recibir · Envío gratis</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-success" id="successSection" style="display:none;">
+      <div class="success-icon">✅</div>
+      <h3>¡Pedido recibido!</h3>
+      <p>Tu PocketPrint™ está en camino 🎉<br>En breve te contactamos para confirmar el envío.</p>
+      <br/>
+      <a class="btn-primary btn-rose"
+         href="https://wa.me/573241498655?text=Hola%20%F0%9F%98%8A%20Ya%20envi%C3%A9%20mis%20datos%20para%20la%20Mini%20Impresora%20T%C3%A9rmica%20PocketPrint.%20Quedo%20atento%20a%20la%20gu%C3%ADa."
+         target="_blank" rel="noopener" style="display:inline-flex;">
+        💬 Confirmar por WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ──────────────────────────────────────────────────
+   NAV SCROLL
+────────────────────────────────────────────────── */
+var nav = document.getElementById('mainNav');
+window.addEventListener('scroll', function() {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ──────────────────────────────────────────────────
+   MODAL — lógica ORIGINAL conservada íntegra
+────────────────────────────────────────────────── */
+var modal    = document.getElementById('orderModal');
+var closeBtn = document.getElementById('modalClose');
+
+function openModal() {
+  modal.classList.add('active');
+  if (window.innerWidth > 600) { document.body.style.overflow = 'hidden'; }
+  // Sin eventos Pixel aquí — abrir modal no es una acción confirmada
+}
+
+function closeModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function resetAndClose() {
+  closeModal();
+  setTimeout(function() {
+    var fields = ['fname','lname','phone','deptInput','cityInput','address','barrio','email'];
+    fields.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) { el.value = ''; el.classList.remove('error'); }
+    });
+    document.getElementById('colorSelect').value = '';
+    document.getElementById('colorSelect').classList.remove('error');
+    document.querySelectorAll('.error-msg').forEach(function(e) { e.classList.remove('visible'); });
+  }, 300);
+}
+
+document.querySelectorAll('.open-modal').forEach(function(btn) {
+  btn.addEventListener('click', openModal);
+});
+closeBtn.addEventListener('click', resetAndClose);
+modal.addEventListener('click', function(e) { if (e.target === modal) resetAndClose(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') resetAndClose(); });
+
+/* ──────────────────────────────────────────────────
+   FORM VALIDATION & SUBMIT — lógica ORIGINAL
+────────────────────────────────────────────────── */
+function markError(inputId, errId, hasError) {
+  var input = document.getElementById(inputId);
+  var err   = document.getElementById(errId);
+  if (!input || !err) return;
+  if (hasError) { input.classList.add('error'); err.classList.add('visible'); }
+  else          { input.classList.remove('error'); err.classList.remove('visible'); }
+}
+function isValidPhone(v) { return /^[0-9]{10}$/.test(v.trim()); }
+function getVal(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var fname   = getVal('fname');
+  var lname   = getVal('lname');
+  var phone   = getVal('phone');
+  var color   = getVal('colorSelect');
+  var dept    = getVal('deptInput');
+  var city    = getVal('cityInput');
+  var address = getVal('address');
+  var valid   = true;
+
+  markError('fname',       'fnameErr',   !fname);                if (!fname)               valid = false;
+  markError('lname',       'lnameErr',   !lname);                if (!lname)               valid = false;
+  markError('phone',       'phoneErr',   !isValidPhone(phone));  if (!isValidPhone(phone)) valid = false;
+  markError('colorSelect', 'colorErr',   !color);                if (!color)               valid = false;
+  markError('deptInput',   'deptErr',    !dept);                 if (!dept)                valid = false;
+  markError('cityInput',   'cityErr',    !city);                 if (!city)                valid = false;
+  markError('address',     'addressErr', !address);              if (!address)             valid = false;
+
+  if (!valid) return;
+
+  var btn     = document.getElementById('submitBtn');
+  var btnText = document.getElementById('submitText');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btnText.textContent = 'Procesando pedido...';
+
+  var formData = new FormData(this);
+
+  fetch('https://formsubmit.co/ajax/pedidosdropshipping38@gmail.com', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: formData
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) {
+    if (data.success === 'true' || data.success === true) {
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+        fbq('track', 'Purchase', { value: 89900, currency: 'COP' });
+      }
+      document.getElementById('formSection').style.display = 'none';
+      document.getElementById('successSection').style.display = 'block';
+      document.getElementById('successSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btnText.textContent = '✅ FINALIZAR PEDIDO — $89.900';
+      alert('Hubo un problema al enviar. Por favor contáctanos por WhatsApp al 3241498655.');
+    }
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btnText.textContent = '✅ FINALIZAR PEDIDO — $89.900';
+    alert('Error de conexión. Por favor contáctanos por WhatsApp al 3241498655.');
+  });
+});
+
+// Solo dígitos en teléfono
+document.getElementById('phone').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g, '').slice(0, 10);
+});
+
+/* ──────────────────────────────────────────────────
+   AUTOCOMPLETE COLOMBIA — lógica ORIGINAL conservada
+────────────────────────────────────────────────── */
+var COLOMBIA = {
+  'Amazonas':['Leticia','Puerto Nariño'],
+  'Antioquia':['Medellín','Bello','Envigado','Itagüí','Rionegro','Apartadó','Turbo','Caucasia','Sabaneta','La Estrella','Copacabana','Girardota','Barbosa','Caldas','Andes','Santa Fe de Antioquia','Yolombó','Puerto Berrío'],
+  'Arauca':['Arauca','Saravena','Tame','Fortul','Arauquita'],
+  'Atlántico':['Barranquilla','Soledad','Malambo','Sabanalarga','Baranoa','Santo Tomás','Galapa','Palmar de Varela','Ponedera','Tubará'],
+  'Bogotá D.C.':['Bogotá'],
+  'Bolívar':['Cartagena','Magangué','Mompós','El Carmen de Bolívar','Turbaco','Arjona','San Jacinto','Zambrano'],
+  'Boyacá':['Tunja','Duitama','Sogamoso','Chiquinquirá','Paipa','Villa de Leyva','Moniquirá','Nobsa','Tibasosa'],
+  'Caldas':['Manizales','La Dorada','Chinchiná','Riosucio','Villamaría','Aguadas','Salamina','Anserma','Supía'],
+  'Caquetá':['Florencia','San Vicente del Caguán','Puerto Rico','El Doncello','La Montañita'],
+  'Casanare':['Yopal','Aguazul','Villanueva','Tauramena','Monterrey','Paz de Ariporo'],
+  'Cauca':['Popayán','Santander de Quilichao','Puerto Tejada','Patía','El Tambo','Miranda'],
+  'Cesar':['Valledupar','Aguachica','Bosconia','La Paz','Codazzi','San Diego','Chimichagua'],
+  'Chocó':['Quibdó','Istmina','Tadó','Riosucio','Condoto','Nuquí'],
+  'Córdoba':['Montería','Lorica','Cereté','Sahagún','Montelíbano','Tierralta','San Pelayo'],
+  'Cundinamarca':['Soacha','Fusagasugá','Facatativá','Zipaquirá','Chía','Mosquera','Madrid','Funza','Cajicá','La Calera','Girardot','Sibaté','Tocancipá'],
+  'Guainía':['Inírida'],
+  'Guaviare':['San José del Guaviare','El Retorno','Calamar'],
+  'Huila':['Neiva','Pitalito','Garzón','La Plata','Campoalegre','Rivera'],
+  'La Guajira':['Riohacha','Maicao','Uribia','Manaure','San Juan del Cesar','Fonseca','Barrancas'],
+  'Magdalena':['Santa Marta','Ciénaga','Fundación','El Banco','Plato','Aracataca'],
+  'Meta':['Villavicencio','Acacías','Granada','San Martín','Puerto López','Restrepo','Cumaral'],
+  'Nariño':['Pasto','Tumaco','Ipiales','La Unión','Túquerres','Samaniego','Barbacoas'],
+  'Norte de Santander':['Cúcuta','Ocaña','Pamplona','Villa del Rosario','Los Patios','Tibú','El Zulia'],
+  'Putumayo':['Mocoa','Puerto Asís','La Hormiga','Valle del Guamuez','Orito'],
+  'Quindío':['Armenia','Calarcá','Montenegro','La Tebaida','Quimbaya','Circasia','Filandia'],
+  'Risaralda':['Pereira','Dosquebradas','Santa Rosa de Cabal','La Virginia','Marsella','Belén de Umbría'],
+  'San Andrés':['San Andrés','Providencia'],
+  'Santander':['Bucaramanga','Floridablanca','Girón','Piedecuesta','Barrancabermeja','San Gil','Socorro','Vélez','Barbosa'],
+  'Sucre':['Sincelejo','Corozal','Sampués','San Marcos','Tolú','Morroa'],
+  'Tolima':['Ibagué','Espinal','Melgar','Honda','Chaparral','Mariquita','Líbano','Purificación'],
+  'Valle del Cauca':['Cali','Buenaventura','Palmira','Tuluá','Buga','Cartago','Yumbo','Jamundí','Candelaria','Pradera','Florida','Roldanillo'],
+  'Vaupés':['Mitú'],
+  'Vichada':['Puerto Carreño']
+};
+
+var depts = Object.keys(COLOMBIA).sort();
+var selectedDept = '';
+var deptItems = depts;
+var cityItems = [];
+
+function positionList(inp, list) {
+  var rect = inp.getBoundingClientRect();
+  if (window.innerWidth <= 600) {
+    list.style.position  = 'fixed';
+    list.style.left      = rect.left + 'px';
+    list.style.width     = rect.width + 'px';
+    list.style.top       = '';
+    list.style.bottom    = (window.innerHeight - rect.top + 4) + 'px';
+    list.style.maxHeight = Math.min(190, rect.top - 10) + 'px';
+    list.style.zIndex    = '999999';
+  } else {
+    list.style.position  = 'absolute';
+    list.style.left      = '0';
+    list.style.width     = '100%';
+    list.style.bottom    = '';
+    list.style.top       = '100%';
+    list.style.maxHeight = '220px';
+    list.style.zIndex    = '9999';
+  }
+}
+
+function renderList(inp, list, items, onPick) {
+  var q = inp.value.toLowerCase().trim();
+  var filtered = q
+    ? items.filter(function(i){ return i.toLowerCase().includes(q); })
+    : items.slice(0, 8);
+  list.innerHTML = '';
+  if (!filtered.length) { list.style.display = 'none'; return; }
+  filtered.slice(0, 8).forEach(function(item) {
+    var li = document.createElement('li');
+    li.textContent = item;
+    li.addEventListener('touchstart', function(e) {
+      e.preventDefault();
+      inp.value = item;
+      inp.classList.remove('error');
+      list.style.display = 'none';
+      onPick(item);
+    });
+    li.addEventListener('mousedown', function(e) { e.preventDefault(); });
+    li.addEventListener('click', function() {
+      inp.value = item;
+      inp.classList.remove('error');
+      list.style.display = 'none';
+      onPick(item);
+    });
+    list.appendChild(li);
+  });
+  positionList(inp, list);
+  list.style.display = 'block';
+}
+
+var deptInp  = document.getElementById('deptInput');
+var deptList = document.getElementById('deptList');
+var cityInp  = document.getElementById('cityInput');
+var cityList = document.getElementById('cityList');
+
+function onDeptPick(dept) {
+  selectedDept = dept;
+  cityItems = (COLOMBIA[dept] || []).slice().sort();
+  cityInp.value = '';
+  cityInp.placeholder = 'Busca tu ciudad o municipio...';
+  cityList.style.display = 'none';
+}
+
+deptInp.addEventListener('input',  function() { renderList(deptInp, deptList, deptItems, onDeptPick); });
+deptInp.addEventListener('focus',  function() { renderList(deptInp, deptList, deptItems, onDeptPick); });
+deptInp.addEventListener('blur',   function() { setTimeout(function(){ deptList.style.display='none'; }, 250); });
+cityInp.addEventListener('input',  function() { if (!cityItems.length) return; renderList(cityInp, cityList, cityItems, function(){}); });
+cityInp.addEventListener('focus',  function() { if (!cityItems.length) return; renderList(cityInp, cityList, cityItems, function(){}); });
+cityInp.addEventListener('blur',   function() { setTimeout(function(){ cityList.style.display='none'; }, 250); });
+
+window.addEventListener('resize', function() {
+  if (deptList.style.display === 'block') positionList(deptInp, deptList);
+  if (cityList.style.display === 'block') positionList(cityInp, cityList);
+});
+
+document.querySelectorAll('.modal-box input, .modal-box select').forEach(function(input) {
+  input.addEventListener('focus', function() {
+    if (window.innerWidth <= 600) {
+      setTimeout(function() { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300);
+    }
+  });
+});
+
+/* ──────────────────────────────────────────────────
+   FAQ ACCORDION
+────────────────────────────────────────────────── */
+document.querySelectorAll('.faq-q').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(i){ i.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* ──────────────────────────────────────────────────
+   COUNTDOWN — sessionStorage conservado
+────────────────────────────────────────────────── */
+(function() {
+  var key     = 'pocketprint_cd_end';
+  var stored  = sessionStorage.getItem(key);
+  var endTime = stored ? parseInt(stored, 10) : (function() {
+    var t = Date.now() + 5 * 3600 * 1000;
+    sessionStorage.setItem(key, t);
+    return t;
+  })();
+  function tick() {
+    var rem = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+    document.getElementById('cdH').textContent = String(Math.floor(rem/3600)).padStart(2,'0');
+    document.getElementById('cdM').textContent = String(Math.floor((rem%3600)/60)).padStart(2,'0');
+    document.getElementById('cdS').textContent = String(rem%60).padStart(2,'0');
+    if (rem > 0) setTimeout(tick, 1000);
+  }
+  tick();
+})();
+
+/* ──────────────────────────────────────────────────
+   STOCK BAR
+────────────────────────────────────────────────── */
+var stockFill = document.getElementById('stockFill');
+if (stockFill) {
+  var stockObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { stockFill.style.width = '68%'; stockObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.4 });
+  stockObs.observe(stockFill);
+}
+
+/* ──────────────────────────────────────────────────
+   COLOR SWITCHER
+────────────────────────────────────────────────── */
+document.querySelectorAll('.color-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.color-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var imgSrc = btn.getAttribute('data-img');
+    var colorImg = document.getElementById('colorImg');
+    if (colorImg && imgSrc) {
+      colorImg.style.opacity = '0';
+      setTimeout(function() {
+        colorImg.src = imgSrc;
+        colorImg.style.opacity = '1';
+        colorImg.style.transition = 'opacity 0.4s ease';
+      }, 200);
+    }
+  });
+});
+
+/* ──────────────────────────────────────────────────
+   STICKY CTA (mobile)
+────────────────────────────────────────────────── */
+var stickyCta = document.getElementById('stickyCta');
+if (stickyCta) {
+  var heroEl = document.getElementById('hero');
+  var stickyObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      stickyCta.classList.toggle('visible', !e.isIntersecting && window.innerWidth <= 640);
+    });
+  }, { threshold: 0.1 });
+  if (heroEl) stickyObs.observe(heroEl);
+}
+
+/* ──────────────────────────────────────────────────
+   SCROLL REVEAL
+────────────────────────────────────────────────── */
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(function(el) {
+  revealObs.observe(el);
+});
+
+
+</script>
+<script data-cfasync="false">
+(function() {
+  if (typeof fbq !== 'function') return;
+  var vcFired = false;
+  var section = document.querySelector('.offer-section');
+  if (section) {
+    new IntersectionObserver(function(entries, obs) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting && !vcFired) {
+          vcFired = true;
+          fbq('track', 'ViewContent', {
+            content_name: 'Mini Impresora Termica Portatil Bluetooth PocketPrint',
+            currency: 'COP',
+            value: 89900
+          });
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.15 }).observe(section);
+  }
+  var waBtn = document.querySelector('.wa-float');
+  if (waBtn) {
+    waBtn.addEventListener('click', function() {
+      fbq('track', 'Contact');
+    });
+  }
+})();
+</script>
+</body>
+</html>
